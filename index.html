@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Troll Style Co</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Montserrat',sans-serif;}
+
+:root{
+--azul:#00274D;
+--rojo:#D72638;
+}
+
+/* FONDO PRO */
+body{
+background:linear-gradient(black,#001f3f);
+color:white;
+}
+
+/* LOADER */
+#loader{
+position:fixed;
+width:100%;
+height:100%;
+background:black;
+color:white;
+display:flex;
+justify-content:center;
+align-items:center;
+z-index:2000;
+animation:fadeOut 2s forwards;
+animation-delay:1.5s;
+}
+
+@keyframes fadeOut{
+to{opacity:0;visibility:hidden;}
+}
+
+/* HEADER PRO */
+header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:15px 40px;
+background:rgba(0,0,0,0.7);
+backdrop-filter:blur(10px);
+color:white;
+position:fixed;
+width:100%;
+z-index:1000;
+}
+
+.logo{display:flex;align-items:center;gap:10px;}
+.logo img{height:40px;}
+
+nav a{color:white;margin:0 10px;text-decoration:none;}
+nav a:hover{color:var(--rojo);}
+
+/* HERO */
+.hero{
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+position:relative;
+overflow:hidden;
+}
+
+.hero::before{
+content:"";
+position:absolute;
+width:400px;
+height:400px;
+background:radial-gradient(circle,#D72638,transparent);
+filter:blur(120px);
+animation:mover 8s infinite alternate;
+}
+
+@keyframes mover{
+from{transform:translate(-100px,-100px);}
+to{transform:translate(100px,100px);}
+}
+
+/* PRODUCTOS */
+.cards{
+display:flex;
+flex-wrap:wrap;
+gap:20px;
+justify-content:center;
+padding:100px 20px;
+}
+
+.card{
+width:260px;
+background:rgba(255,255,255,0.08);
+border-radius:15px;
+overflow:hidden;
+transition:0.4s;
+position:relative;
+backdrop-filter:blur(10px);
+}
+
+.card:hover{
+transform:scale(1.08);
+box-shadow:0 20px 50px rgba(0,0,0,0.6);
+}
+
+.card img{
+width:100%;
+transition:0.5s;
+}
+
+.card:hover img{
+transform:scale(1.1);
+}
+
+/* ZOOM TIPO TIENDA */
+.zoom-container{
+overflow:hidden;
+}
+
+.zoom-container img:hover{
+transform:scale(1.3);
+cursor:zoom-in;
+}
+
+/* BOTONES */
+button{
+background:linear-gradient(45deg,#D72638,#000);
+color:white;
+border:none;
+padding:12px 20px;
+margin:5px;
+cursor:pointer;
+border-radius:30px;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.1);
+box-shadow:0 0 20px #D72638;
+}
+
+/* DETALLE PRODUCTO */
+.detalle{
+display:none;
+padding:100px 20px;
+text-align:center;
+}
+
+/* FILTROS */
+.filtros{
+text-align:center;
+margin-top:80px;
+}
+
+.filtros button{
+background:#111;
+}
+
+/* CARRITO */
+.carrito{
+position:fixed;
+right:20px;
+top:80px;
+background:white;
+color:black;
+padding:10px;
+border-radius:10px;
+cursor:pointer;
+}
+
+/* PANEL */
+.panel{
+display:none;
+position:fixed;
+right:0;
+top:0;
+width:300px;
+height:100%;
+background:white;
+color:black;
+padding:20px;
+overflow:auto;
+}
+
+/* REVEAL */
+.reveal{
+opacity:0;
+transform:translateY(60px);
+transition:1s;
+}
+
+.reveal.active{
+opacity:1;
+transform:translateY(0);
+}
+
+/* FOOTER */
+footer{
+background:black;
+color:white;
+padding:40px;
+text-align:center;
+}
+</style>
+</head>
+
+<body>
+
+<div id="loader"><h1>Troll Style Co</h1></div>
+
+<header>
+<div class="logo">
+<img src="img/logo.png">
+<h2>Troll Style Co</h2>
+</div>
+
+<nav>
+<a href="#" onclick="mostrarInicio()">Inicio</a>
+<a href="#info">Info</a>
+<a href="#" onclick="mostrarAdmin()">Admin</a>
+</nav>
+</header>
+
+<section class="hero reveal" id="inicio">
+<h1>Estilo Urbano Auténtico</h1>
+<p>Actitud y diseño en cada conjunto</p>
+</section>
+
+<!-- FILTROS -->
+<div class="filtros">
+<button onclick="filtrar('todos')">Todos</button>
+<button onclick="filtrar('Negro')">Negro</button>
+<button onclick="filtrar('Azul')">Azul</button>
+<button onclick="filtrar('Blanco')">Blanco</button>
+<button onclick="filtrar('Verde')">Verde</button>
+</div>
+
+<section class="cards reveal" id="productos">
+
+<div class="card" data-color="Negro">
+<div class="zoom-container">
+<img src="img/conjunto-negro.jpg">
+</div>
+<h3>Conjunto Negro</h3>
+<button onclick="verProducto('Negro',1200,'img/conjunto-negro.jpg')">Ver</button>
+<button onclick="agregarDirecto('Negro',1200)">Agregar</button>
+<button onclick="comprarDirecto()">Comprar</button>
+</div>
+
+<div class="card" data-color="Azul">
+<div class="zoom-container">
+<img src="img/conjunto-azul.jpg">
+</div>
+<h3>Conjunto Azul</h3>
+<button onclick="verProducto('Azul',1100,'img/conjunto-azul.jpg')">Ver</button>
+<button onclick="agregarDirecto('Azul',1100)">Agregar</button>
+<button onclick="comprarDirecto()">Comprar</button>
+</div>
+
+<div class="card" data-color="Blanco">
+<div class="zoom-container">
+<img src="img/conjunto-blanco.jpg">
+</div>
+<h3>Conjunto Blanco</h3>
+<button onclick="verProducto('Blanco',1000,'img/conjunto-blanco.jpg')">Ver</button>
+<button onclick="agregarDirecto('Blanco',1000)">Agregar</button>
+<button onclick="comprarDirecto()">Comprar</button>
+</div>
+
+<div class="card" data-color="Verde">
+<div class="zoom-container">
+<img src="img/conjunto-verde.jpg">
+</div>
+<h3>Conjunto Verde</h3>
+<button onclick="verProducto('Verde',1050,'img/conjunto-verde.jpg')">Ver</button>
+<button onclick="agregarDirecto('Verde',1050)">Agregar</button>
+<button onclick="comprarDirecto()">Comprar</button>
+</div>
+
+</section>
+
+<!-- DETALLE -->
+<section class="detalle reveal" id="detalle">
+<div class="zoom-container">
+<img id="imgDetalle" src="" style="width:300px;">
+</div>
+<h2 id="titulo"></h2>
+<h3 id="precio"></h3>
+<p>Conjunto premium con diseño urbano moderno.</p>
+
+<button onclick="agregar()">Agregar al carrito</button>
+<button onclick="comprar()">Comprar</button>
+<button onclick="volver()">Volver</button>
+</section>
+
+<!-- INFO -->
+<section id="info" class="reveal" style="padding:80px;background:#f5f5f5;color:black;text-align:center;">
+<h2>Quiénes Somos</h2>
+<p>Troll Style Co representa la identidad urbana moderna.</p>
+
+<h3>Misión</h3>
+<p>Crear ropa de alta calidad que refleje autenticidad.</p>
+
+<h3>Cómo comprar</h3>
+<p>1. Elige tu producto</p>
+<p>2. Agrégalo al carrito</p>
+<p>3. Finaliza compra</p>
+</section>
+
+<!-- CARRITO -->
+<div class="carrito" onclick="toggle()">🛒 <span id="count">0</span></div>
+
+<div class="panel" id="panel">
+<h2>Carrito</h2>
+<div id="lista"></div>
+<button onclick="finalizar()">Finalizar compra</button>
+</div>
+
+<!-- ADMIN -->
+<section class="admin" id="admin">
+<h2>Panel Admin</h2>
+<div id="ventas"></div>
+</section>
+
+<footer>
+<h2>Contacto</h2>
+<p>📞 951 123 4567</p>
+<p>📍 Oaxaca, México</p>
+</footer>
+
+<script>
+let carrito=[];
+let historial=[];
+let actual="";
+let precio=0;
+
+function verProducto(n,p,img){
+inicio.style.display="none";
+productos.style.display="none";
+detalle.style.display="block";
+
+actual=n;
+precio=p;
+
+titulo.innerText="Conjunto "+n;
+document.getElementById("precio").innerText="$"+p+" MXN";
+imgDetalle.src=img;
+}
+
+function volver(){
+detalle.style.display="none";
+inicio.style.display="flex";
+productos.style.display="flex";
+}
+
+function agregar(){
+carrito.push({nombre:actual,precio:precio});
+guardar();
+}
+
+function agregarDirecto(n,p){
+carrito.push({nombre:n,precio:p});
+guardar();
+}
+
+function comprar(){
+alert("Pago en proceso...");
+}
+
+function comprarDirecto(){
+alert("Pago en proceso...");
+}
+
+function guardar(){
+localStorage.setItem("carrito",JSON.stringify(carrito));
+actualizar();
+}
+
+function actualizar(){
+count.innerText=carrito.length;
+lista.innerHTML="";
+let total=0;
+
+carrito.forEach(p=>{
+lista.innerHTML+=`<p>${p.nombre} - $${p.precio}</p>`;
+total+=p.precio;
+});
+
+lista.innerHTML+=`<hr><h3>Total: $${total} MXN</h3>`;
+}
+
+function toggle(){
+panel.style.display = panel.style.display==="block"?"none":"block";
+}
+
+function finalizar(){
+historial.push(...carrito);
+localStorage.setItem("historial",JSON.stringify(historial));
+carrito=[];
+guardar();
+alert("Gracias por tu compra");
+}
+
+function filtrar(color){
+document.querySelectorAll(".card").forEach(card=>{
+card.style.display = (color==="todos" || card.dataset.color===color) ? "block":"none";
+});
+}
+
+window.addEventListener("scroll",()=>{
+document.querySelectorAll(".reveal").forEach(el=>{
+let top=el.getBoundingClientRect().top;
+if(top<window.innerHeight-100){
+el.classList.add("active");
+}
+});
+});
+
+window.onload=()=>{
+carrito=JSON.parse(localStorage.getItem("carrito"))||[];
+historial=JSON.parse(localStorage.getItem("historial"))||[];
+actualizar();
+}
+</script>
+
+</body>
+</html>
